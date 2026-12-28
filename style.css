@@ -1,0 +1,73 @@
+/* Kasir Restoran: papan menu warung + bon dapur */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap");
+:root{--bg:#eceee8;--card:#fff;--fg:#14231d;--mut:#52615a;--line:#c9cfc6;--bar:#143d2b;--onbar:#f4f6f0;--pri:#b3261e;--on:#fff;--sun:#f2b705;--acc:#9d2019;
+--disp:"Barlow Condensed","Arial Narrow",sans-serif;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1612;--card:#17221c;--fg:#edf1ea;--mut:#a5b3aa;--line:#34453b;--bar:#0a2a1d;--acc:#ff9b8f;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.45 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h2,h3{margin:0 0 12px;font:700 1.5rem/1.1 var(--disp)}
+
+header{background:var(--bar);color:var(--onbar);padding:12px max(16px,calc(50% - 600px)) 0}
+header b{display:flex;align-items:center;gap:10px;font:700 1.9rem/1.1 var(--disp)}
+header small{margin-left:auto;font:500 .85rem Barlow,sans-serif;opacity:.8}
+nav{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:var(--onbar);font:600 1.15rem var(--disp)}
+nav button.on{border-bottom-color:var(--sun);color:var(--sun)}
+nav [data-a=keluar]{margin-left:auto;opacity:.75}
+main{max-width:1232px;margin:0 auto;padding:16px}
+
+button,input,select,textarea{max-width:100%;min-height:44px;padding:8px 14px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--fg)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.pri{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.bad{color:var(--acc)}
+label{display:grid;flex:1 1 140px;gap:4px;font-size:.875rem;color:var(--mut)}
+label input,label select{width:100%;font-size:1rem;color:var(--fg)}
+textarea{width:100%;min-height:96px}
+.box{margin-bottom:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+
+.pos{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.grid:empty::after{content:"Belum ada menu. Pemilik bisa menambahkannya di tab Menu.";grid-column:1/-1;padding:40px 16px;text-align:center;color:var(--mut);border:2px dashed var(--line)}
+.item{display:flex;flex-direction:column;gap:4px;padding:0 0 10px;overflow:hidden;text-align:left}
+.item>span:not(.pic){padding:0 10px}
+.item .pic{height:104px;border-radius:0}
+.item .price{margin-top:auto;font:700 1.35rem var(--disp)}
+.pic{display:grid;place-items:center;flex:none;width:100%;object-fit:cover;background:var(--bar);color:var(--sun);font:700 2.4rem var(--disp)}
+.price{color:var(--acc);font-weight:600}
+
+/* Panel pesanan = bon */
+.pos aside{align-self:start;margin:0;border:0;border-top:6px solid var(--sun);border-radius:0;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.pos aside h3{padding-bottom:8px;border-bottom:2px dashed var(--line)}
+.pos aside .total{display:flex;justify-content:space-between;padding-top:8px;border-top:2px dashed var(--line);font-size:2.2rem}
+.pos aside .pri{flex:1;min-height:56px;font:700 1.5rem var(--disp)}
+@media (min-width:800px){.pos{grid-template-columns:minmax(0,1fr) 370px}
+.pos aside{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto}}
+
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.line .row{flex-wrap:nowrap}
+.total{margin:8px 0;font:700 1.9rem/1.1 var(--disp)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:160px}
+.bars div{flex:1;text-align:center;font-size:.75rem;color:var(--mut)}
+.bars i{display:block;background:var(--pri);border-top:4px solid var(--sun)}
+
+dialog{width:min(360px,94vw);padding:20px;background:var(--card);color:var(--fg);border:0;border-top:6px solid var(--sun)}
+dialog::backdrop{background:rgb(8 25 17/.7)}
+#login{border-top:8px solid var(--pri)}
+#login label{flex:none}
+#login h2{font-size:2.2rem}
+
+@media print{header,main{display:none}dialog{position:static;border:0;background:#fff;color:#000}dialog button{display:none}}
+
+/* QR meja dan pesanan tamu */
+.antre{border-left:6px solid var(--sun)}
+.qr{text-align:center}
+.qr svg{display:block;width:100%;background:#fff}
+div.item.box{margin:0;padding:0 0 10px}
+.item .row{padding:0 10px}
+@media print{body.cetak-qr main{display:block}body.cetak-qr .noprint{display:none}.qrs{grid-template-columns:repeat(3,1fr)}.qr{break-inside:avoid;background:#fff;color:#000}}
