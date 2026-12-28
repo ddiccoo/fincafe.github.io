@@ -71,3 +71,31 @@ dialog::backdrop{background:rgb(8 25 17/.7)}
 div.item.box{margin:0;padding:0 0 10px}
 .item .row{padding:0 10px}
 @media print{body.cetak-qr main{display:block}body.cetak-qr .noprint{display:none}.qrs{grid-template-columns:repeat(3,1fr)}.qr{break-inside:avoid;background:#fff;color:#000}}
+
+/* ===== Sistem komponen: badge, ringkasan, kartu angka, keadaan kosong ===== */
+.grid:empty::after{content:none}
+.pos .grid:empty::after{content:"Belum ada menu. Pemilik bisa menambahkannya di tab Menu."}
+.qrs:empty::after{content:"Belum ada meja. Tambahkan meja untuk membuat QR."}
+.qrs:empty::after,.pos .grid:empty::after{grid-column:1/-1;padding:40px 16px;text-align:center;color:var(--mut);border:2px dashed var(--line)}
+.empty{margin:0;padding:24px 12px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:4px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:600;background:var(--sun);color:#14231d}
+.badge.diproses{background:var(--bar);color:#fff}
+button[data-a=stok]{border-radius:99px;font-size:.85rem}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0;color:var(--mut)}
+.sum dd{margin:0;text-align:right;color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stats .box{margin:0;border-left:4px solid var(--bar);color:var(--mut)}
+.stats .box:last-child{border-left-color:var(--sun)}
+.stats .total{color:var(--fg);margin-bottom:0}
+input:focus,select:focus,textarea:focus{border-color:var(--fg)}
+dialog button{width:100%;margin-top:12px}
+.cartbar{position:fixed;left:12px;right:12px;bottom:0;margin-bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;padding:14px 18px;background:var(--pri);color:var(--on);font:700 1.25rem var(--disp);text-decoration:none;border-radius:6px;box-shadow:0 8px 24px rgb(0 0 0/.3)}
+.tamu{padding-bottom:96px}
+@media (max-width:500px){
+ nav{flex-wrap:nowrap;overflow-x:auto}nav button{flex:none;padding-inline:10px}
+ .menu-list .line{flex-wrap:wrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}button{transition:border-color .15s,transform .1s,background-color .15s}}
+@media print{.cartbar{display:none}}
+@media (max-width:500px){nav{flex-wrap:wrap;overflow:visible}nav button{padding-inline:8px;font-size:1.05rem}}
+body:has(.tamu) header{padding-bottom:12px}
+.tamu .grid{margin:0 0 12px}
