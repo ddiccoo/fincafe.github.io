@@ -4,6 +4,8 @@
 <title>Kasir Restoran</title>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet"></head><body>
+<div id="loader" class="loader" role="status"><i></i><p>Memuat…</p></div>
+
 <header><b id="nama"></b><nav id="nav"></nav></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
@@ -16,6 +18,7 @@ const SUPABASE_KEY='sb_publishable_OnuyL7VWEqFWTDKt17aBYw_WeWg0m42';
 const KEY='kasir-v1',$=s=>document.querySelector(s);
 let db={set:{nama:'Warung Saya',alamat:'',pajak:10,layanan:0,logo:''},menu:[['Nasi Goreng','Makanan',25000],['Mie Ayam','Makanan',18000],['Ayam Bakar','Makanan',30000],['Es Teh','Minuman',5000],['Kopi Susu','Minuman',15000],['Pisang Goreng','Camilan',12000]].map((m,i)=>({id:i+1,nama:m[0],kat:m[1],harga:m[2],ada:true,foto:''})),tx:[],out:[]};
 let tab='Kasir',cart={},kat='Semua',edit=0,period='hari',diskon=0,metode='Tunai',bayar='';
+const STAF=['Kasir','Pesanan','Reservasi','Pelanggan'];
 let sb=null,user=null,ready=false,busy=false,status='',remote={},timer;
 const TABEL={pengaturan:'id',menu:'id',transaksi:'t',pengeluaran:'t'};
 const gagal=e=>toast('Gagal: '+(e?.message||'cek koneksi internet'));
@@ -92,7 +95,7 @@ Pengaturan(){const s=db.set;return`<div class="box"><div class="row">${field('sn
 const kasirAsli=views.Kasir.bind(views);views.Kasir=()=>antrean()+kasirAsli();
 views.Meja=()=>`<div class="box noprint"><h3>Meja dan QR</h3><div class="row">${field('nm','Nama meja, mis. Meja 1')}<button class="pri" data-a="addj">Tambah</button><button data-a="cetak">Cetak semua QR</button></div></div><div class="grid qrs">${meja.map(m=>`<div class="box qr"><h3>${esc(m.nama)}</h3>${qr(m.token)}<p>Pindai untuk memesan</p><button class="bad noprint" data-a="delj" data-v="${+m.id}">Hapus</button></div>`).join('')}</div>`;
 function render(){document.body.classList.toggle('cetak-qr',tab=='Meja');$('#nama').innerHTML=(db.set.logo?`<img alt="" height="32" src="${esc(db.set.logo)}"> `:'')+esc(db.set.nama)+` <small>${esc(status)}</small>`;
-const owner=user?.role==='pemilik';if(!user)return;if(!owner)tab='Kasir';$('#nav').innerHTML=Object.keys(views).filter(v=>owner||v=='Kasir').map(v=>`<button data-a="tab" data-v="${v}" class="${v==tab?'on':''}">${v}</button>`).join('')+'<button data-a="keluar">Keluar</button>';
+const owner=user?.role==='pemilik';if(!user)return;if(!owner&&!STAF.includes(tab))tab='Kasir';$('#nav').innerHTML=Object.keys(views).filter(v=>owner||STAF.includes(v)).map(v=>`<button data-a="tab" data-v="${v}" class="${v==tab?'on':''}">${v}</button>`).join('')+'<button data-a="keluar">Keluar</button>';
 const meja=$('#meja')?.value;$('#app').innerHTML=views[tab]();if(meja&&$('#meja'))$('#meja').value=meja}
 function struk(x){$('#dlg').innerHTML=`<center><b>${esc(db.set.nama)}</b><br><small>${esc(db.set.alamat)}<br>${new Date(x.t).toLocaleString('id-ID')} · ${esc(x.meja||'-')}</small></center><hr>${x.items.map(l=>`<div class="line"><span>${l.q}× ${esc(l.nama)}</span><span>${rp(l.q*l.harga)}</span></div>`).join('')}<p>Diskon ${rp(x.d)}<br>Layanan ${rp(x.s)}<br>Pajak ${rp(x.p)}<br><b>Total ${rp(x.total)}</b><br>${esc(x.metode)} ${rp(x.bayar)}<br>Kembali ${rp(x.bayar-x.total)}</p><center>Terima kasih</center><button data-a="close">Tutup</button>`;$('#dlg').showModal()}
 function img(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/webp',.8))};i.onerror=()=>toast('Gambar tidak bisa dibaca.');i.src=r.result};r.readAsDataURL(file)}
@@ -123,4 +126,6 @@ render()});
 document.addEventListener('change',e=>{const t=e.target;if(t.id=='diskon')diskon=t.value;else if(t.id=='bayar'){bayar=t.value;return}else if(t.id=='metode')metode=t.value;else return;render()});
 document.addEventListener('input',e=>{if(e.target.id=='bayar')bayar=e.target.value});
 start();
-</script></body></html>
+</script>
+<script src="fitur.js"></script>
+<script src="ui.js"></script></body></html>

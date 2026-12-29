@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pesan dari Meja</title><link href="style.css" rel="stylesheet"></head><body>
+<div id="loader" class="loader" role="status"><i></i><p>Memuat…</p></div>
+
 <header><b id="nama">Pesan dari Meja</b></header><main id="app" class="tamu">Memuat…</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -21,4 +23,5 @@ const{error}=await sb.rpc('pesan_tamu',{p_token:token,p_items:Object.entries(car
 if(error)pesan='Gagal: '+error.message;else{cart={};note='';pesan='Pesanan terkirim. Mohon tunggu.'}render();scrollTo(0,0)});
 try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}});if(!token)$('#app').textContent='Halaman ini harus dibuka dengan memindai QR di meja.';
 else muat().catch(e=>{const m=e.message||String(e);$('#app').textContent=(e.code==='PGRST202'?'Database pemesanan belum dipasang (jalankan tambah-qr.sql).':/QR tidak berlaku|uuid/i.test(m)?'QR tidak berlaku. Minta QR baru ke kasir.':'Gagal memuat menu. Hubungi kasir.')+' ['+(e.code||'-')+': '+m+']'})}catch(e){$('#app').textContent='Halaman belum siap. Hubungi kasir.'}
-</script></body></html>
+</script>
+<script src="ui.js"></script></body></html>
